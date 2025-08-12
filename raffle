@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weekly Wellness Challenge</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f8f9fa;
+      padding: 50px;
+    }
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      border: none;
+      background-color: #28a745;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  <h1>Weekly Wellness Challenge</h1>
+  <p>Click below to get your random challenge punch card!</p>
+  <button id="getCardBtn">Accept My Challenge</button>
+
+  <script>
+    const images = [
+      'images/punch1.png',
+      'images/punch2.png',
+      'images/punch3.png',
+      'images/punch4.png'
+    ];
+
+    document.getElementById('getCardBtn').addEventListener('click', () => {
+      const randomImage = images[Math.floor(Math.random() * images.length)];
+      
+      // Create a temporary link to download the image
+      const link = document.createElement('a');
+      link.href = randomImage;
+      link.download = 'my_challenge.png';
+      link.click();
+    });
+  </script>
+</body>
+</html>
